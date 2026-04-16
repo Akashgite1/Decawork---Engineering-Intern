@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Edit User: {{ user.name }}</h4>
+                <span class="badge bg-secondary">{{ user.email }}</span>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/users/{{ user.email }}/edit">
+                    <h5 class="mb-3">Reset Password</h5>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">New Password</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="password" name="password" placeholder="Enter new password" aria-label="New Password Input">
+                            <button class="btn btn-warning" type="submit" aria-label="Reset Password Button">Reset Password</button>
+                        </div>
+                    </div>
+                </form>
+
+                <hr>
+
+                <form method="POST" action="/users/{{ user.email }}/edit">
+                    <h5 class="mb-3">Assign License</h5>
+                    <div class="mb-4">
+                        <label for="license" class="form-label">Current License: {{ user.license }}</label>
+                        <select class="form-select mb-2" id="license" name="license" aria-label="License Type Select">
+                            <option value="None" {% if user.license == 'None' %}selected{% endif %}>None</option>
+                            <option value="Basic" {% if user.license == 'Basic' %}selected{% endif %}>Basic</option>
+                            <option value="Pro" {% if user.license == 'Pro' %}selected{% endif %}>Pro</option>
+                            <option value="Enterprise" {% if user.license == 'Enterprise' %}selected{% endif %}>Enterprise</option>
+                        </select>
+                        <button class="btn btn-primary w-100" type="submit" aria-label="Assign License Button">Assign License</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer bg-white">
+                <a href="/users" class="btn btn-outline-secondary w-100">Back to Users</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

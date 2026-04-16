@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Create New User</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/users/create">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" aria-label="Full Name Input" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" aria-label="Email Address Input" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Initial Password</label>
+                        <input type="password" class="form-control" id="password" name="password" aria-label="Password Input" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="license" class="form-label">License Type</label>
+                        <select class="form-select" id="license" name="license" aria-label="License Type Select">
+                            <option value="None">None</option>
+                            <option value="Basic">Basic</option>
+                            <option value="Pro">Pro</option>
+                            <option value="Enterprise">Enterprise</option>
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a href="/users" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary" aria-label="Submit Create User">Create User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

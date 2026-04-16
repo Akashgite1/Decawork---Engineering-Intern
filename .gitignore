@@ -1,0 +1,8 @@
+.md
+.env
+.venv
+
+loom_script.md  
+env.example
+
+__pycache__

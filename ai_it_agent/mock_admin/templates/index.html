@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body text-center py-5">
+        <h1 class="display-4 text-primary mb-4">Welcome to IT Admin Panel</h1>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <h4 class="card-title">Total Active Users</h4>
+                        <p class="display-6">{{ stats.total_users }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <a href="/users" class="btn btn-lg btn-primary" aria-label="Go to Manage Users">Manage Users</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
